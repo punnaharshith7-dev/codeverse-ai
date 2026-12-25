@@ -16,3 +16,20 @@ web/public/vs/
 next-env.d.ts
 Codeverse-Preview.html
 .DS_Store
+# Update backups
+V6-Update/
+*.zip
+Codeverse-V*-Preview.html
+
+# Credentials
+*.pem
+*.key
+credentials.json
+
+# Additional exclusions
+venv/
+*.sqlite3
+dist/
+build/
+.vscode/
+.idea/
