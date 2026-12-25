@@ -157,3 +157,4 @@ GitHub archives are read over HTTPS. Private access is opt-in. The client follow
 The supported workload is intentionally bounded to 600 readable source files, 6 MiB of source, 256 KiB per source, 15 MiB per ZIP, 100 MiB declared expansion, 10,000 archive entries, 12,000 graph references and 15 snapshots per account. Generated artifacts and vendor folders are filtered. Imports are synchronous. Large organizations need separate job workers and stronger tenant quotas.
 
 See [architecture and algorithms](docs/ARCHITECTURE.md) for the data model, complexity definitions and API. See [deployment and security](docs/DEPLOYMENT.md) for server setup, checks and remaining public-launch work.
+"# codeverse-ai" 
