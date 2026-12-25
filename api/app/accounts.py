@@ -74,7 +74,7 @@ def signature(handle, code):
 
 
 def challenge(email, purpose, details, response):
-    if not os.getenv("SMTP_HOST"):
+    if not mail.configured():
         raise HTTPException(503, "Configure SMTP to send verification emails.")
     now = int(time.time())
     handle = secrets.token_urlsafe(32)
