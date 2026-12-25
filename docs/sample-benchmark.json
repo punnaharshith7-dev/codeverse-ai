@@ -1,0 +1,34 @@
+{
+  "python": "3.12.16",
+  "networkx": "3.7",
+  "scenario": "Synthetic TS chains with skip imports, 3 warm runs, in-process",
+  "samples": [
+    {
+      "modules": 12,
+      "expectedEdges": 19,
+      "matchedEdges": 19,
+      "unexpectedEdges": 0,
+      "dependents": 11,
+      "medianAnalysisMs": 52.21,
+      "medianImpactMs": 0.755
+    },
+    {
+      "modules": 50,
+      "expectedEdges": 95,
+      "matchedEdges": 95,
+      "unexpectedEdges": 0,
+      "dependents": 49,
+      "medianAnalysisMs": 294.203,
+      "medianImpactMs": 0.227
+    },
+    {
+      "modules": 125,
+      "expectedEdges": 245,
+      "matchedEdges": 245,
+      "unexpectedEdges": 0,
+      "dependents": 124,
+      "medianAnalysisMs": 249.264,
+      "medianImpactMs": 0.497
+    }
+  ]
+}

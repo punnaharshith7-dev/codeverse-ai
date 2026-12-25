@@ -1,0 +1,59 @@
+{
+  "name": "codeverse-explorer",
+  "displayName": "Codeverse Explorer",
+  "publisher": "codeverse-local",
+  "version": "3.0.0",
+  "description": "Explore dependency paths, cycles and change impact from local Codeverse reports.",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeverse.load",
+        "title": "Codeverse: Load Analysis JSON"
+      },
+      {
+        "command": "codeverse.explore",
+        "title": "Codeverse: Open Module"
+      },
+      {
+        "command": "codeverse.impact",
+        "title": "Codeverse: Trace Change Impact"
+      },
+      {
+        "command": "codeverse.imports",
+        "title": "Codeverse: Jump to Import"
+      },
+      {
+        "command": "codeverse.cycles",
+        "title": "Codeverse: Inspect Circular Dependencies"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeverse.impact",
+          "group": "navigation@10"
+        },
+        {
+          "command": "codeverse.imports",
+          "group": "navigation@11"
+        }
+      ]
+    }
+  }
+}

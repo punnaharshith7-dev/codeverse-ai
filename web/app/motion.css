@@ -1,0 +1,192 @@
+.gate .universe {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: -5px;
+}
+.gate .universe[data-held] {
+  cursor: grabbing;
+}
+.gate .universe:focus-visible {
+  outline: 1px solid #ceafff66;
+  border-radius: 30px;
+}
+.gate .worldCanvas {
+  display: block;
+  pointer-events: none;
+}
+.gate .artCaption {
+  pointer-events: none;
+}
+.orbitTools {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  z-index: 2;
+  border: 1px solid #ffffff26;
+  background: #110b2345;
+  backdrop-filter: blur(14px);
+  display: flex;
+  padding: 3px;
+  border-radius: 28px;
+}
+.orbitTools button {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e1d7ff;
+}
+.orbitTools button:hover {
+  background: #ac83ff36;
+  color: white;
+}
+.dragHint {
+  pointer-events: none;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c7b9ebaa;
+  bottom: 6.2%;
+  right: 4%;
+  font-size: 11px;
+}
+.sceneNav button {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 1040px) {
+  .dragHint {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .orbitTools {
+    top: auto;
+    bottom: 5px;
+    left: 5%;
+    right: auto;
+    padding: 1px;
+  }
+  .orbitTools button {
+    width: 29px;
+    height: 28px;
+  }
+  .gate .artCaption {
+    z-index: 1;
+  }
+}
+.imports,
+.scan {
+  isolation: isolate;
+}
+.starFlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the non-interactive light layer moves. Keep hit targets stable
+     between pointerdown, focus, validation and pointerup. */
+  .gate[data-lean]:has(.artPane[data-paused='false']) .gateForm::after {
+    transform: perspective(1250px) rotateX(var(--leanX)) rotateY(var(--leanY));
+  }
+  .gateForm::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      310px circle at var(--beamX, 0) var(--beamY, 0),
+      #ae8aff1c,
+      transparent
+    );
+    opacity: 0;
+    transition:
+      opacity 0.35s,
+      transform 0.25s;
+  }
+  .gate[data-lean]:has(.artPane[data-paused='false']) .gateForm::after {
+    opacity: 1;
+  }
+
+  .gateForm .providers svg,
+  .gate .gateField > svg {
+    transition:
+      transform 0.35s,
+      filter 0.35s;
+  }
+  .gate .gateField:focus-within > svg,
+  .gateForm .providers button:hover svg {
+    transform: perspective(200px) rotateY(-28deg) scale(1.13);
+    filter: drop-shadow(0 0 7px #ac80ffb0);
+  }
+  .journey[data-lean] .orbital {
+    translate: var(--dx) var(--dy);
+  }
+  .journey .orbital {
+    transition: translate 0.6s ease-out;
+  }
+  body
+    :is(
+      .btn,
+      .providers button,
+      .authMethod a,
+      .toolRow button,
+      .panelBar button,
+      .labTabs button,
+      .labFile,
+      .review nav button,
+      .files button,
+      .cam button,
+      .brand,
+      .reviewLaunch,
+      .sceneNav button,
+      .orbitTools button
+    ) {
+    transition:
+      transform 0.26s ease-out,
+      box-shadow 0.24s,
+      background-color 0.18s,
+      color 0.18s,
+      border-color 0.18s;
+  }
+  body [data-near]:hover:not(:disabled) {
+    transform: perspective(650px) rotateX(var(--tipX)) rotateY(var(--tipY)) translateY(-1px);
+    box-shadow:
+      0 8px 24px #5c37bf27,
+      inset 0 1px #d7c1ff52;
+  }
+  .gate .providers button[data-near]:hover,
+  .gate .authMethod a[data-near]:hover {
+    background-image: radial-gradient(95px circle at var(--gx) var(--gy), #b18aff36, transparent);
+  }
+  body
+    :is(
+      .btn,
+      .providers button,
+      .authMethod a,
+      .cam button,
+      .orbitTools button,
+      .sceneNav button
+    ):active:not(:disabled) {
+    transform: perspective(450px) translateZ(-16px) !important;
+    transition-duration: 0.09s;
+  }
+  dialog:is(.lab, .review, .palette)[open] {
+    animation: arrival 0.32s ease-out;
+  }
+  @keyframes arrival {
+    from {
+      opacity: 0;
+      transform: perspective(1100px) translate3d(0, 16px, -70px) rotateX(6deg);
+    }
+  }
+}

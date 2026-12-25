@@ -1,0 +1,287 @@
+.gate {
+  min-height: 100svh;
+  background: #07070d;
+  display: grid;
+  grid-template-columns: 52fr 48fr;
+  padding: 18px;
+}
+.artPane {
+  position: relative;
+  isolation: isolate;
+  min-height: 665px;
+  overflow: hidden;
+  border: 1px solid #ccbaff24;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 46%, #5024ab80, transparent 59%),
+    radial-gradient(ellipse at 50% 150%, #2b1564, transparent 68%), #0b0916;
+}
+.artPane:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #a48aff0a 1px, transparent 1px),
+    linear-gradient(#a48aff0a 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(#000, transparent 58%, #000);
+}
+.artPane .brand {
+  position: absolute;
+  top: 34px;
+  left: 6%;
+  z-index: 2;
+}
+.flux {
+  position: absolute;
+  inset: 3% 0 7%;
+  isolation: isolate;
+}
+.axis,
+.axis:before,
+.axis:after {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  width: 80%;
+  border-radius: 50%;
+  border: 1px solid #bda7ff26;
+}
+.axis:before,
+.axis:after {
+  content: '';
+  width: 110%;
+  top: 50%;
+  border-style: dashed;
+  opacity: 0.55;
+}
+.axis:after {
+  width: 85%;
+  border-style: solid;
+}
+.axis i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  background: #e4dbff;
+  box-shadow: 0 0 10px 3px #8152ff;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.axis i:nth-child(2) {
+  left: 100%;
+}
+.axis i:nth-child(3) {
+  left: 50%;
+  top: 0;
+}
+.axis i:nth-child(4) {
+  left: 50%;
+  top: 100%;
+}
+.artCaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10% 6% 6%;
+  background: linear-gradient(transparent, #0c091de0);
+  pointer-events: none;
+}
+.artCaption h2 {
+  font-size: clamp(40px, 4vw, 80px);
+  margin-top: 13px;
+}
+.gatePane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 70px 7% 40px;
+}
+.return {
+  position: absolute;
+  right: 6%;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aca8c1;
+  font-size: 13px;
+}
+.gateForm {
+  width: min(100%, 398px);
+  animation: gateIn 0.65s cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+@keyframes gateIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+.keytile {
+  border: 1px solid #aa84ff5c;
+  box-shadow:
+    0 0 32px #843dff2e,
+    inset 0 1px 2px #f4ccff4d;
+  background: linear-gradient(145deg, #4b2c87, #1d1135);
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #d4baff;
+}
+.gateForm h1 {
+  font-size: clamp(36px, 3.4vw, 52px);
+  margin: 23px 0 9px;
+  letter-spacing: -0.066em;
+}
+.gateForm em {
+  color: #ac80ff;
+  font-style: normal;
+}
+.gateForm > p:not(.flip) {
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+.gateForm label {
+  display: block;
+  font-weight: 500;
+  margin: 19px 0 9px;
+  font-size: 13px;
+}
+.gateField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: #101018;
+  border: 1px solid #fff2;
+  color: #8f8ca6;
+  padding: 0 15px;
+  transition: 0.25s;
+}
+.gateField:focus-within {
+  border-color: #986bff;
+  color: #bd9dff;
+  box-shadow: 0 0 0 4px #895aff1f;
+}
+.gateField input {
+  border: 0;
+  background: none;
+  outline: 0;
+  padding: 16px 0;
+  flex: 1;
+}
+.gateForm .btn {
+  width: 100%;
+  height: 49px;
+  font-size: 14px;
+}
+.gateForm .primary {
+  margin-top: 26px;
+}
+.gateForm .flip {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.flip a {
+  color: #c3a6ff;
+  font-weight: 550;
+}
+.or {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: #858197;
+  font-size: 12px;
+  margin: 23px 0;
+}
+.or i {
+  height: 1px;
+  flex: 1;
+  background: #ffffff15;
+}
+.lengthMeter i {
+  display: block;
+  height: 2px;
+  transition: width 0.25s;
+  background: #ab89fc;
+  margin: 8px 0 4px;
+}
+.coil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.coil i {
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1;
+  border: 1px solid #a778ff;
+  border-radius: 29% 70% 50%;
+  box-shadow:
+    0 0 15px #9d62ff3b,
+    inset 0 0 13px #a480ff1c;
+}
+@media (max-width: 780px) {
+  .gate {
+    display: block;
+    padding: 0;
+  }
+  .artPane {
+    min-height: 0;
+    height: clamp(186px, 30vh, 302px);
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(ellipse at 50% 40%, #361971, transparent 75%);
+  }
+  .artPane .brand {
+    left: 5%;
+    top: 16px;
+  }
+  .artCaption,
+  .keytile {
+    display: none;
+  }
+  .axis {
+    width: 200px;
+  }
+  .flux {
+    inset: 12% 0 -10%;
+  }
+  .gatePane {
+    position: static;
+    padding: 0 6% 40px;
+  }
+  .gateForm h1 {
+    margin: 6px 0;
+  }
+  .gateForm > p:not(.flip) {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .return {
+    top: 29px;
+    z-index: 3;
+    font-size: 12px;
+  }
+  .gateForm label {
+    margin-top: 15px;
+  }
+  .gateForm .primary {
+    margin-top: 20px;
+  }
+  .or {
+    margin: 16px 0;
+  }
+  .coil i {
+    width: 135px;
+  }
+}
