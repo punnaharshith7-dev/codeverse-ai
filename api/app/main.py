@@ -345,7 +345,7 @@ def token_for(p, request):
     if not p.get("repo") or p.get("shared"):
         raise ingest.Invalid("Use a GitHub snapshot that you own.")
     if not p.get("private"):
-        return None
+        return accounts.gh_token(request) or os.getenv("GITHUB_TOKEN", "").strip() or None
     token = accounts.gh_token(request)
     if not token:
         raise HTTPException(403, "Connect GitHub for private access in your workspace.")

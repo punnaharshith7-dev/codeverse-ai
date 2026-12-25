@@ -692,42 +692,40 @@ export function Imports({
                 />
                 Private repository
               </label>
-              {privateRepo && (
+              {github ? (
                 <div className="infoBox">
-                  {github ? (
-                    <>
-                      <span>Connected as @{github}</span>
-                      <button
-                        type="button"
-                        className="linkAction"
-                        onClick={async () => {
-                          try {
-                            await api('github/access', undefined, 'DELETE')
-                            connect(null)
-                          } catch (e) {
-                            fail((e as Error).message)
-                          }
-                        }}
-                      >
-                        Disconnect
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <p>
-                        GitHub requires broad repo permission. Codeverse reads repositories and
-                        keeps an encrypted token for this session.
-                      </p>
-                      {session.providers?.includes('github') ? (
-                        <a className="linkAction" href="/api/oauth/github/start?private=true">
-                          Authorize GitHub access ↗
-                        </a>
-                      ) : (
-                        <small>Configure GitHub OAuth on the server to connect.</small>
-                      )}
-                    </>
-                  )}
+                  <span>Connected as @{github}</span>
+                  <button
+                    type="button"
+                    className="linkAction"
+                    onClick={async () => {
+                      try {
+                        await api('github/access', undefined, 'DELETE')
+                        connect(null)
+                      } catch (e) {
+                        fail((e as Error).message)
+                      }
+                    }}
+                  >
+                    Disconnect
+                  </button>
                 </div>
+              ) : (
+                privateRepo && (
+                  <div className="infoBox">
+                    <p>
+                      GitHub requires broad repo permission. Codeverse reads repositories and
+                      keeps an encrypted token for this session.
+                    </p>
+                    {session.providers?.includes('github') ? (
+                      <a className="linkAction" href="/api/oauth/github/start?private=true">
+                        Authorize GitHub access ↗
+                      </a>
+                    ) : (
+                      <small>Configure GitHub OAuth on the server to connect.</small>
+                    )}
+                  </div>
+                )
               )}
             </>
           )}
